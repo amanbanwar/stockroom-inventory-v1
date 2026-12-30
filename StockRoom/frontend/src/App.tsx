@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { io } from 'socket.io-client';
+import { Analytics } from '@vercel/analytics/react';
 
 const DEV_API_ORIGIN = `${window.location.protocol}//${window.location.hostname}:4000`;
 
@@ -862,6 +863,7 @@ function App() {
 
       {toast && <div className="toast-message" role="status">{toast}</div>}
       {uploadStatus && token && <div className="upload-toast"><PackageCheck size={15} /> {uploadStatus}</div>}
+      <Analytics />
     </div>
   );
 }
